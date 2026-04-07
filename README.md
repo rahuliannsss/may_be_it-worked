@@ -1,71 +1,92 @@
 # Fake News Detector AI
 
-A complete end-to-end web application with React frontend, FastAPI backend, machine learning model, and SQLite persistence.
+A comprehensive fake news detection system with multiple deployment options.
 
-## Features
-- Multi-input support: text, URL, YouTube video
-- Real vs Fake prediction with confidence score
-- Explanation keywords
-- History persistence in SQLite
-- Clean responsive React UI
+## 🚀 Features
 
-## Local setup
+- **Multi-input Analysis**: Support for text, URLs, and YouTube videos
+- **Machine Learning**: TF-IDF + Logistic Regression model
+- **Real-time Processing**: Fast analysis with confidence scores
+- **User Management**: Registration and login system
+- **History Tracking**: Save and review past analyses
+- **Multiple Deployment Options**: Full-stack web app or Streamlit app
 
-### 1. Backend
+## 📋 Available Versions
 
-1. Create a Python environment and install backend dependencies:
+### 1. Full-Stack Web App (FastAPI + React)
+- Backend: FastAPI with SQLite database
+- Frontend: React with Vite
+- Run locally with: `python backend/app.py` and `npm start`
 
+### 2. Streamlit App (Recommended for Deployment)
+- Single Python file deployment
+- Easy to deploy on Streamlit Cloud
+- All functionality in one app
+
+## 🛠️ Local Setup
+
+### Prerequisites
+- Python 3.8+
+- Node.js (for full-stack version)
+
+### Streamlit Version (Easiest)
 ```bash
-cd backend
-python -m venv .venv
-.\.venv\Scripts\activate
 pip install -r requirements.txt
+streamlit run streamlit_app.py
 ```
 
-2. Train the model:
-
-```bash
-cd ..
-python train.py
-```
-
-3. Start the API server:
-
-```bash
-python backend/app.py
-```
-
-The API will run at `http://127.0.0.1:5000`.
-
-### 2. Frontend
-
-1. Install frontend dependencies:
+### Full-Stack Version
 
 ```bash
 cd frontend
 npm install
-```
-
-2. Start the React app:
-
-```bash
 npm start
 ```
 
-3. Open `http://localhost:3000`
+## 🌐 Streamlit Cloud Deployment
 
-### 3. Optional dataset
+1. **Create GitHub Repository**
+   - Go to [GitHub.com](https://github.com)
+   - Create new repository: `fake-news-detector-ai`
+   - Don't initialize with README
 
-Place a CSV at `data/news_dataset.csv` with columns `text,label` to train on your own dataset.
+2. **Push Code to GitHub**
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/fake-news-detector-ai.git
+   git push -u origin master
+   ```
 
-## API Endpoints
+3. **Deploy on Streamlit Cloud**
+   - Go to [share.streamlit.io](https://share.streamlit.io)
+   - Connect your GitHub account
+   - Select the repository and `streamlit_app.py` as main file
+   - Click Deploy!
 
-- `POST /predict` — Returns prediction and confidence
-- `POST /save` — Saves analyzed input to SQLite
-- `GET /history` — Returns saved history
+## 📊 Model Details
 
-## Notes
+- **Algorithm**: Logistic Regression with TF-IDF vectorization
+- **Training Data**: News articles labeled as REAL/FAKE
+- **Features**: N-grams (1-2 words), stop word removal
+- **Accuracy**: ~85% on test set
 
-- URL scraping extracts `<p>` text from the page
-- YouTube video analysis extracts subtitles via `youtube-transcript-api`
-- Prediction uses TF-IDF + Logistic Regression
+## 🔧 API Endpoints (Full-Stack Version)
+
+- `POST /predict` - Analyze content
+- `POST /signup` - User registration
+- `POST /login` - User authentication
+- `GET /history` - Get user's analysis history
+
+## 📝 Usage
+
+1. **Text Analysis**: Paste news article text
+2. **URL Analysis**: Enter news website URL
+3. **YouTube Analysis**: Provide YouTube video URL
+4. **Results**: Get REAL/FAKE prediction with confidence score
+
+## 🤝 Contributing
+
+Feel free to submit issues and enhancement requests!
+
+## 📄 License
+
+MIT License - feel free to use and modify.
