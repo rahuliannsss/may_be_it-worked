@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+scikit-learn
+pandas
+numpy
+beautifulsoup4
+requests
+youtube-transcript-api
+SQLAlchemy
+joblib
