@@ -107,25 +107,43 @@ function App() {
 
   return (
     <div className="page-shell">
+      <nav className="top-nav">
+        <div className="brand">Fake News <span>AI</span></div>
+        <div className="nav-actions">
+          <button className="nav-link" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            Home
+          </button>
+          <button className="nav-link" onClick={() => window.scrollTo({ top: 520, behavior: 'smooth' })}>
+            Features
+          </button>
+          <button className="nav-link" onClick={() => window.scrollTo({ top: 980, behavior: 'smooth' })}>
+            History
+          </button>
+        </div>
+        <button className="logout-button" onClick={handleLogout}>
+          Sign Out
+        </button>
+      </nav>
+
       <header className="hero">
         <div className="hero-copy">
-          <span className="eyebrow">AI-powered credibility engine</span>
-          <h1>Fake News Detector AI</h1>
+          <span className="eyebrow">Enterprise-grade verification</span>
+          <h1>Professional fake news detection for modern teams</h1>
           <p>
-            Analyze headlines, articles, URLs, and YouTube transcripts with a trustworthy real/fake classifier,
-            confidence scoring, and keyword explanations.
+            Use AI-driven content verification for headlines, articles, URLs, and YouTube transcripts.
+            Get instant authenticity results, confidence scoring, and keyword insights.
           </p>
           <div className="hero-badges">
-            <span>Text</span>
-            <span>URL</span>
-            <span>Video</span>
-            <span>TF-IDF + Logistic Regression</span>
+            <span>News verification</span>
+            <span>URL analysis</span>
+            <span>Transcript checks</span>
+            <span>Secure history</span>
           </div>
         </div>
 
         <div className="hero-stats">
           <div className="stat-card">
-            <span className="stat-title">User</span>
+            <span className="stat-title">Logged in as</span>
             <strong>{user?.name || user?.email}</strong>
           </div>
           <div className="stat-card">
@@ -133,23 +151,35 @@ function App() {
             <strong>{historyCount}</strong>
           </div>
           <div className="stat-card">
-            <span className="stat-title">Latest result</span>
-            <strong>{result ? result.prediction : "—"}</strong>
+            <span className="stat-title">Last result</span>
+            <strong>{result ? result.prediction : "Pending"}</strong>
           </div>
-          <button className="logout-button" onClick={handleLogout}>
-            Sign Out
-          </button>
         </div>
       </header>
+
+      <section className="feature-grid">
+        <article className="feature-card">
+          <h3>Accurate Verification</h3>
+          <p>Detect misleading content with a proven machine learning model built for news and media analysis.</p>
+        </article>
+        <article className="feature-card">
+          <h3>Multi-source Support</h3>
+          <p>Analyze text, article URLs, and YouTube transcripts without switching tools.</p>
+        </article>
+        <article className="feature-card">
+          <h3>Clear Insights</h3>
+          <p>See confidence scores and keyword explanations that help you make trust decisions fast.</p>
+        </article>
+      </section>
 
       <main className="content-grid">
         <section className="panel input-panel">
           <div className="panel-header">
             <div>
               <h2>Analyze News</h2>
-              <p>Submit any supported source and get a prediction instantly.</p>
+              <p>Submit a text, link, or video to get an instant credibility score.</p>
             </div>
-            <span className="pill">No signup required</span>
+            <span className="pill">Insight within seconds</span>
           </div>
 
           <div className="field-row">
@@ -217,7 +247,7 @@ function App() {
           <div className="panel-header history-header">
             <div>
               <h2>History</h2>
-              <p>Review your latest real/fake checks and confidence levels.</p>
+              <p>Track recent checks and review confidence metrics at a glance.</p>
             </div>
             <span className="history-counter">{historyCount} entries</span>
           </div>

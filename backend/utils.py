@@ -33,60 +33,11 @@ def extract_text_from_url(url: str) -> str:
         response = session.get(url, timeout=12, headers=headers, allow_redirects=True)
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
-
-        # Remove script and style elements
-        for script in soup(["script", "style"]):
-            script.extract()
-
-        # Try multiple selectors for content extraction
-        content_selectors = [
-            # Standard article content
-            "article p",
-            "article",
-            ".article-content p",
-            ".article-body p",
-            ".content p",
-            ".post-content p",
-            ".entry-content p",
-            # Generic paragraphs
-            "p",
-            # News-specific selectors
-            ".story-body p",
-            ".article-text p",
-            ".news-content p",
-            # Fallback to any text content
-            "div",
-            "span"
-        ]
-
-        article_text = ""
-
-        for selector in content_selectors:
-            elements = soup.select(selector)
-            if elements:
-                texts = []
-                for elem in elements:
-                    text = elem.get_text(" ", strip=True)
-                    if text and len(text) > 20:  # Filter out very short texts
-                        texts.append(text)
-                if texts:
-                    article_text = "\n\n".join(texts)
-                    break
-
-        # If still no content, try getting all text from body
+        paragraphs = [p.get_text(" ", strip=True) for p in soup.find_all("p") if p.get_text(strip=True)]
+        article_text = "\n\n".join(paragraphs)
         if not article_text.strip():
-            body = soup.find('body')
-            if body:
-                article_text = body.get_text(" ", strip=True)
-
-        if not article_text.strip():
-            raise ValueError("No article content found on the page.")
-
-        # Clean up the text
-        article_text = re.sub(r'\s+', ' ', article_text).strip()
-
+            raise ValueError("No article paragraphs found.")
         return article_text
-
     except Exception as exc:
         raise ValueError(f"Unable to scrape URL content: {exc}")
 

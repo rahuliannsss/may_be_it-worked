@@ -62,6 +62,8 @@ npm start
    - Select the repository and `streamlit_app.py` as main file
    - Click Deploy!
 
+> Streamlit Cloud gives you a free public domain like `https://<your-username>-<repo>.streamlit.app`
+
 ## 📊 Model Details
 
 - **Algorithm**: Logistic Regression with TF-IDF vectorization
